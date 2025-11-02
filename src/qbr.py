@@ -22,7 +22,44 @@ if not locale:
     locale = config.get_setting('locale')
 
 # Init i18n.
-i18n.load_path.append(os.path.join(ROOT_DIR, 'translations'))
+translations_dir = os.path.join(ROOT_DIR, 'translations')
+
+# Prefer common API: i18n.load_path (list) (python-i18n)
+if hasattr(i18n, 'load_path') and isinstance(getattr(i18n, 'load_path'), list):
+    i18n.load_path.append(translations_dir)
+else:
+    # Some forks/packages expect a 'translation_paths' setting via i18n.set
+    if hasattr(i18n, 'set'):
+        try:
+            i18n.set('translation_paths', [translations_dir])
+        except Exception:
+            # If setting that key is not supported, create a compatible attribute
+            try:
+                setattr(i18n, 'load_path', [translations_dir])
+            except Exception:
+                pass
+    else:
+        # Last resort: create a load_path attribute so later code can still append
+        try:
+            setattr(i18n, 'load_path', [translations_dir])
+        except Exception:
+            pass
+
+# Ensure minimal i18n API used later in this module exists.
+if not hasattr(i18n, 'set'):
+    def _noop_set(*a, **k):  # simple fallback
+        return None
+    i18n.set = _noop_set
+
+if not hasattr(i18n, 't'):
+    def _fallback_t(key, **kwargs):
+        # Return the key or a simple formatted version when possible
+        try:
+            return key.format(**kwargs) if kwargs else key
+        except Exception:
+            return key
+    i18n.t = _fallback_t
+
 i18n.set('filename_format', '{locale}.{format}')
 i18n.set('file_format', 'json')
 i18n.set('locale', locale)
@@ -39,12 +76,14 @@ class Qbr:
 
         # If we receive a number then it's an error code.
         if isinstance(state, int) and state > 0:
+            print('*** Qbr exited with code {} ***'.format(state))
             self.print_E_and_exit(state)
 
         try:
             algorithm = kociemba.solve(state)
             length = len(algorithm.split(' '))
         except Exception:
+            print('*** Qbr exited with exception {} ***'.format(state))
             self.print_E_and_exit(E_INCORRECTLY_SCANNED)
 
         print(i18n.t('startingPosition'))

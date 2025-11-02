@@ -13,7 +13,7 @@ class ColorDetection:
     def __init__(self):
         self.prominent_color_palette = {
             'red'   : (0, 0, 255),
-            'orange': (0, 165, 255),
+            'orange': (0,128,255),
             'blue'  : (255, 0, 0),
             'green' : (0, 255, 0),
             'white' : (255, 255, 255),

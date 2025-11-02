@@ -28,22 +28,22 @@
         "solveManual": {
             "R": "Turn the right side a quarter turn away from you.",
             "R'": "Turn the right side a quarter turn towards you.",
-            "R2": "Turn the right side 180 degrees.",
+            "R2": "Turn right side twice away from you.",
             "L": "Turn the left side a quarter turn towards you.",
             "L'": "Turn the left side a quarter turn away from you.",
-            "L2": "Turn the left side 180 degrees.",
+            "L2": "Turn left side twice towards you.",
             "U": "Turn the top layer a quarter turn to the left.",
             "U'": "Turn the top layer a quarter turn to the right.",
-            "U2": "Turn the top layer 180 degrees.",
+            "U2": "Turn top twice to left.",
             "D": "Turn the bottom layer a quarter turn to the right.",
             "D'": "Turn the bottom layer a quarter turn to the left.",
-            "D2": "Turn the bottom layer 180 degrees.",
+            "D2": "Turn bottom twice to right.",
             "B": "Turn the back side a quarter turn to the left.",
             "B'": "Turn the back side a quarter turn to the right.",
-            "B2": "Turn the back side 180 degrees.",
+            "B2": "Turn back twice to left.",
             "F": "Turn the front side a quarter turn to the right.",
             "F'": "Turn the front side a quarter turn to the left.",
-            "F2": "Turn the front side 180 degrees."
+            "F2": "Turn front twice to right"
         }
     }
 }
